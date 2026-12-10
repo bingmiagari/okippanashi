@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おきっぱなし｜言って、置いて、忘れていい</title>
+<meta name="description" content="匿名で気持ちを置いていける場所。返信は来ません。投稿は24時間で表示が消えます。18歳以上対象。">
+<meta property="og:title" content="おきっぱなし｜言って、置いて、忘れていい">
+<meta property="og:description" content="匿名で気持ちを置いていける場所。返信は来ません。助言や説教、正論も来ません。投稿は24時間で表示が消えます。18歳以上対象。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おきっぱなし">
+<meta property="og:image" content="/header.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="おきっぱなし｜言って、置いて、忘れていい">
+<meta name="twitter:description" content="匿名で気持ちを置いていける場所。返信は来ません。投稿は24時間で表示が消えます。18歳以上対象。">
+<meta name="twitter:image" content="/header.webp">
+<link rel="icon" type="image/webp" href="/icon.webp">
+<link rel="apple-touch-icon" href="/icon.webp">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="ageGate" class="gate">
+<div class="gate-card">
+<img src="/icon.webp" alt="" class="gate-icon">
+<h1>おきっぱなし</h1>
+<p class="tagline">言って、置いて、忘れていい。</p>
+<p>ここは、誰にも言えない気持ちを匿名で置いていく場所です。<br>
+返信は来ません。助言や説教、正論も来ません。<br>
+投稿は24時間で表示が消えます。</p>
+<p class="warn">このサービスは18歳以上の方を対象としています。</p>
+<button id="ageYes" class="btn-primary">18歳以上です。入る</button>
+<button id="ageNo" class="btn-ghost">18歳未満です</button>
+<p id="ageNoMsg" class="warn" hidden>申し訳ありません。18歳未満の方はご利用いただけません。</p>
+<p class="small"><a href="/terms">利用規約</a>／<a href="/privacy">プライバシーポリシー</a>（いずれも下書きです）</p>
+</div>
+</div>
+
+<header class="site-header">
+<img src="/icon.webp" alt="" class="header-icon">
+<div>
+<div class="site-name">おきっぱなし</div>
+<div class="site-sub">心の闇のはけ口｜言って、置いて、忘れていい</div>
+</div>
+</header>
+
+<nav class="tabs">
+<button class="tab active" data-tab="board">掲示板</button>
+<button class="tab" data-tab="mine">自分の投稿</button>
+<button class="tab" data-tab="rules">ルールと安全</button>
+<button class="tab" data-tab="listener">聞き手について</button>
+<button class="tab" data-tab="admin">運営管理</button>
+</nav>
+
+<main>
+<!-- 掲示板 -->
+<section id="tab-board" class="tab-panel">
+<p class="lead">ここは、言いっぱなしでいい場所です。返信は来ません。助言や説教、正論も来ません。</p>
+<p class="anshin-link"><a href="/anshin">なぜ安心して置いていけるか ― 「消える仕組み」と安全の仕組みを、正直にお伝えします →</a></p>
+
+<div id="stopNotice" class="notice" hidden>現在、新規投稿を一時停止しています。</div>
+
+<form id="postForm" class="post-form">
+<label>カテゴリ
+<select id="postCategory">
+<option>仕事</option><option>家族</option><option>お金</option>
+<option>恋愛</option><option>自分自身</option><option>その他</option>
+</select>
+</label>
+<div class="hint-box">
+<span class="small">書き出しに迷ったら、ヒントを押してみて。そのまま送らず、自分の言葉に直して使ってね。</span>
+<div id="hintList" class="hint-list"></div>
+</div>
+<textarea id="postBody" rows="4" maxlength="500" placeholder="今日の分、置いていっていいよ。（500文字まで・実名や連絡先は書かないでね）"></textarea>
+<div class="form-row">
+<span id="charCount" class="small">0 / 500</span>
+<button type="submit" class="btn-primary">置いていく</button>
+</div>
+<p id="postError" class="error" hidden></p>
+</form>
+
+<div id="postDone" class="done-box" hidden>
+<p>置いていけました。あとは、ここに置いておいて大丈夫です。</p>
+<p class="small">あとで「わかる」がついたかどうか、「自分の投稿」の画面で見られます。</p>
+<button id="gotoMine" type="button" class="btn-ghost">自分の投稿を見る</button>
+</div>
+
+<div id="crisisBox" class="crisis" hidden>
+<p><strong>つらい気持ちを書いてくれて、ありがとう。</strong><br>
+もし今とても苦しいなら、話を聞いてくれる窓口があります。おきっぱなしは医療やカウンセリングではありません。</p>
+<ul>
+<li>いのちの電話：0570-783-556</li>
+<li>よりそいホットライン：0120-279-338（24時間・無料）</li>
+<li>まもろうよ こころ（厚生労働省の相談窓口まとめ）</li>
+</ul>
+</div>
+
+<div class="filter-row" id="categoryFilter">
+<button class="chip active" data-cat="">すべて</button>
+<button class="chip" data-cat="仕事">仕事</button>
+<button class="chip" data-cat="家族">家族</button>
+<button class="chip" data-cat="お金">お金</button>
+<button class="chip" data-cat="恋愛">恋愛</button>
+<button class="chip" data-cat="自分自身">自分自身</button>
+<button class="chip" data-cat="その他">その他</button>
+</div>
+
+<div id="postList" class="post-list"></div>
+<p id="emptyMsg" class="small" hidden>まだ投稿がありません。最初のひとつを置いていってください。</p>
+</section>
+
+<!-- 自分の投稿 -->
+<section id="tab-mine" class="tab-panel" hidden>
+<h2>自分の投稿</h2>
+<p class="lead">この端末から置いていった投稿です。「わかる」がいくつついたか、ここで見られます。<br>
+表示期間（24時間）を過ぎた投稿は、本文は消えて「消えました」と表示されます。</p>
+<div id="myPostList" class="post-list"></div>
+<p id="myEmptyMsg" class="small" hidden>この端末からの投稿はまだありません。</p>
+</section>
+
+<!-- ルールと安全 -->
+<section id="tab-rules" class="tab-panel" hidden>
+<h2>ルールと安全</h2>
+<h3>書いていいこと（OK）</h3>
+<p>感情は、そのまま書いて大丈夫です。怒り、悲しみ、情けなさ、誰にも言えない本音。きれいな言葉にしなくていいです。</p>
+<h3>書いてはいけないこと（NG）</h3>
+<ul>
+<li>実名、住所、電話番号、学校名、会社名など、人を特定できる情報</li>
+<li>連絡先の交換（電話番号、LINE ID、SNSのID、URLなど）</li>
+<li>特定の人への脅し、攻撃、晒し</li>
+<li>犯罪の予告・勧誘（闇バイト、薬物、詐欺など）</li>
+<li>自傷の方法の共有、心中・自死の誘い</li>
+<li>出会いを目的とした利用</li>
+</ul>
+<p>NGに当てはまる投稿は、仕組みで止めたり、通報や運営の判断で非表示・削除したりします。</p>
+<h3>正直にお伝えすること</h3>
+<ul>
+<li>投稿は24時間で<strong>表示</strong>が消えます。ただし運営は、通報対応などのため一定期間、記録を保持します（詳細は<a href="/privacy">プライバシーポリシー</a>）。</li>
+<li>「絶対に秘密は漏れません」とは約束できません。その代わり、実名や連絡先を書けない仕組みにして、漏れても人が特定できない形を目指しています。</li>
+<li>おきっぱなしは、医療でもカウンセリングでもありません。治療や診断、専門的な相談はできません。</li>
+<li>苦しい時は、いのちの電話（0570-783-556）、よりそいホットライン（0120-279-338）、まもろうよ こころ（厚生労働省）などの窓口があります。</li>
+</ul>
+<p>「消える仕組み」と、運営が持っている情報・持っていない情報については、<a href="/anshin">なぜ安心して置いていけるか</a>のページで正直にお伝えしています。</p>
+<p class="small"><a href="/terms">利用規約</a>／<a href="/privacy">プライバシーポリシー</a>／<a href="/contact">削除依頼・お問い合わせ</a></p>
+</section>
+
+<!-- 聞き手 -->
+<section id="tab-listener" class="tab-panel" hidden>
+<h2>聞き手について</h2>
+<p>「誰かに話を聞いてほしい」という人のために、聞き手とつながる仕組みを準備中です。</p>
+<p>まずは掲示板の運営を安定させることを優先しているため、聞き手の募集・マッチングはまだ始まっていません。始める時は、このページと利用規約を更新してお知らせします。</p>
+</section>
+
+<!-- 運営管理 -->
+<section id="tab-admin" class="tab-panel" hidden>
+<h2>運営管理</h2>
+<p class="small warn">ここは運営者専用です。これは試作向けの簡易認証です。本番運用では二要素認証などの本格的な認証に変えてください。初回設定は、公開前に運営者本人が最初に行ってください。</p>
+
+<div id="adminSetup" hidden>
+<h3>パスコード初回設定</h3>
+<p class="small">運営パスコードをまだ設定していません。8文字以上、英字と数字の両方を含めてください。固定の初期パスコードはありません。</p>
+<input type="password" id="setupPass" placeholder="新しいパスコード" autocomplete="new-password">
+<input type="password" id="setupPass2" placeholder="もう一度入力" autocomplete="new-password">
+<button id="setupBtn" class="btn-primary">設定する</button>
+<p id="setupError" class="error" hidden></p>
+</div>
+
+<div id="adminLogin" hidden>
+<h3>運営ログイン</h3>
+<input type="password" id="loginPass" placeholder="運営パスコード" autocomplete="current-password">
+<button id="loginBtn" class="btn-primary">入る</button>
+<p id="loginError" class="error" hidden></p>
+</div>
+
+<div id="adminMain" hidden>
+<div class="admin-head">
+<h3>概要</h3>
+<button id="logoutBtn" class="btn-ghost">ログアウト</button>
+</div>
+<div id="overview" class="overview-grid"></div>
+<div id="adminAlert" class="alert-banner" hidden></div>
+<p id="notifyStatus" class="small"></p>
+
+<h3>今週の数字（自動集計）</h3>
+<div id="weeklySummary" class="overview-grid"></div>
+
+<h3>キルスイッチ（新規投稿の受付）</h3>
+<p class="small">止めている間、利用者は投稿できず「現在、新規投稿を一時停止しています」と表示されます。</p>
+<button id="killBtn" class="btn-danger">新規投稿を止める</button>
+
+<h3>投稿一覧（通報が多い順）</h3>
+<div class="form-row">
+<select id="adminStatusFilter">
+<option value="">すべての状態</option>
+<option value="visible">表示中</option>
+<option value="auto_hidden">自動非表示</option>
+<option value="hidden">運営非表示</option>
+</select>
+<select id="adminCatFilter">
+<option value="">すべてのカテゴリ</option>
+<option>仕事</option><option>家族</option><option>お金</option>
+<option>恋愛</option><option>自分自身</option><option>その他</option>
+</select>
+<button id="adminReload" class="btn-ghost">更新</button>
+</div>
+<div id="adminPostList"></div>
+
+<h3>窓口の依頼（削除依頼・問い合わせ）</h3>
+<p class="small">サイト内の<a href="/contact">窓口フォーム</a>から届いた依頼です。新しい順に表示されます。対応が終わったら「対応済みにする」を押してください（対応履歴にも記録されます）。</p>
+<div id="adminRequests"></div>
+
+<h3>対応履歴</h3>
+<div id="adminLogs" class="small"></div>
+
+<h3>データのバックアップ・自動整理</h3>
+<p class="small">現在のデータ全体をJSONファイルでダウンロードできます。大事な操作の前などに保存しておいてください。<br>
+記録の自動整理（保持期間を過ぎた投稿・対応履歴の削除）は、サーバー起動時と1日1回自動で実行されます。削除の前には、サーバー内（data/backups）に直前データの世代バックアップが最新3世代まで自動で残ります。</p>
+<button id="backupBtn" class="btn-ghost">バックアップをダウンロード</button>
+<button id="cleanupBtn" class="btn-ghost">自動整理を今すぐ実行</button>
+<p id="backupMsg" class="small" hidden></p>
+
+<h3>パスコード変更</h3>
+<input type="password" id="curPass" placeholder="現在のパスコード" autocomplete="current-password">
+<input type="password" id="newPass" placeholder="新しいパスコード（8文字以上・英数字）" autocomplete="new-password">
+<button id="changePassBtn" class="btn-ghost">変更する</button>
+<p id="changePassMsg" class="small" hidden></p>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<img src="/header.webp" alt="おきっぱなし" class="footer-banner">
+<p class="small">おきっぱなし｜18歳以上対象・匿名掲示板<br>
+<a href="/anshin">なぜ安心して置いていけるか</a>／<a href="/terms">利用規約</a>／<a href="/privacy">プライバシーポリシー</a>／<a href="/contact">削除依頼・お問い合わせ</a></p>
+</footer>
+
+<script src="/hints.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
