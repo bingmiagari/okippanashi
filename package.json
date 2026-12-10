@@ -1,0 +1,1 @@
+{"description":"おきっぱなし（匿名掲示板）公開用アプリ。依存ゼロ・Node.js標準ライブラリのみ。","engines":{"node":">=18"},"main":"server.js","name":"okippanashi-public","private":true,"scripts":{"start":"node server.js"},"version":"0.1.0"}

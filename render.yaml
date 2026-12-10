@@ -1,0 +1,15 @@
+# Render（無料ホスティング）用の設定ファイル。
+# GitHubにこのフォルダを上げて、Renderで「New > Blueprint」を選ぶとこの内容で作られます。
+# 手動で作る場合は、手順書（デプロイガイド）の通りに画面で設定しても同じです。
+services:
+  - type: web
+    name: okippanashi
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
